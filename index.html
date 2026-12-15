@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>英文角色扮演複習筆記</title>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --card: #ffffff;
+      --sub: #f6f8f8;
+      --border: #e5e8eb;
+      --text: #1f2328;
+      --muted: #656d76;
+      --zh-bg: #fff2dc;
+      --zh-tx: #9a5b00;
+      --en-bg: #e2f2ee;
+      --en-tx: #145c4b;
+      --play-bg: #eef4f2;
+      --play-tx: #1b4d41;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -0.01em; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .btn {
+      appearance: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: #f0f2f4; }
+    .btn.right { margin-left: auto; }
+    .btn.active {
+      background: var(--zh-bg);
+      border-color: #f0cf97;
+      color: var(--zh-tx);
+    }
+    .lesson {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .lesson summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+    }
+    .lesson summary::-webkit-details-marker { display: none; }
+    .arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--play-bg);
+      color: var(--play-tx);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+    .lesson:not([open]) .arrow { transform: rotate(-90deg); }
+    .meta { flex: 1; min-width: 0; }
+    .title { font-weight: 700; font-size: 16px; }
+    .date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--en-bg);
+      color: var(--en-tx);
+      font-weight: 600;
+    }
+    .toggle-hint { font-size: 12px; color: var(--muted); min-width: 28px; text-align: right; }
+    .lesson-body {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+    .scene {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .sec-head { font-size: 14px; margin-bottom: 10px; color: var(--muted); }
+    .sec-head strong { color: var(--text); margin-right: 6px; }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .item-main { flex: 1; min-width: 0; }
+    .num { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .tag.zh { background: var(--zh-bg); color: var(--zh-tx); }
+    .tag.en { background: var(--en-bg); color: var(--en-tx); }
+    .en-text {
+      font-weight: 700;
+      font-size: 15px;
+      transition: filter 0.15s ease;
+    }
+    body.hide-ans .item:not(.revealed) .en-text {
+      filter: blur(6px);
+      cursor: pointer;
+    }
+    .note { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #d5e4df;
+      background: var(--play-bg);
+      color: var(--play-tx);
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+    .play:hover { background: #dfece8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>英文角色扮演複習筆記</h1>
+    <p class="subtitle">每次練習完，新的會加在最上面。點每一集前面的三角箭頭就能展開或收合；點右側播放鍵可以直接唸英文給你聽。</p>
+
+    <div class="toolbar">
+      <button class="btn" id="expandAll" type="button">全部展開</button>
+      <button class="btn" id="collapseAll" type="button">全部收合</button>
+      <button class="btn right" id="hideToggle" type="button">遮住答案練習</button>
+    </div>
+
+    <div id="app"></div>
+  </div>
+
+  <script>
+    window.LESSONS = [];
+  </script>
+  <script src="lessons.js"></script>
+  <script>
+    const app = document.getElementById("app");
+    const files = window.LESSON_FILES || [];
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.body.appendChild(s);
+      });
+    }
+
+    Promise.all(files.map(loadScript)).then(() => {
+      window.LESSONS.forEach((lesson, idx) => {
+        const details = document.createElement("details");
+        details.className = "lesson";
+        if (idx === 0) details.open = true;
+
+        const itemsHtml = lesson.items.map((it, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          const safeEn = it.en.replace(/"/g, "&quot;");
+          return `
+            <div class="item">
+              <div class="item-main">
+                <div class="num">${num}</div>
+                <div class="row"><span class="tag zh">中文</span><span>${it.zh}</span></div>
+                <div class="row"><span class="tag en">英文</span><span class="en-text" data-en="${safeEn}">${it.en}</span></div>
+                ${it.note ? `<div class="note">${it.note}</div>` : ""}
+              </div>
+              <button class="play" type="button" data-say="${safeEn}" aria-label="播放英文">▶</button>
+            </div>
+          `;
+        }).join("");
+
+        details.innerHTML = `
+          <summary>
+            <span class="arrow">▼</span>
+            <div class="meta">
+              <div class="title">${lesson.title}</div>
+              <div class="date">${lesson.date} · ${lesson.tag || "好用句子"}</div>
+            </div>
+            <span class="pill">${lesson.items.length} 句</span>
+            <span class="toggle-hint">${idx === 0 ? "收起" : "展開"}</span>
+          </summary>
+          <div class="lesson-body">
+            <div class="scene"><strong>場景：</strong>${lesson.scene}</div>
+            <div class="sec-head"><strong>好用句子</strong>中文 → 英文，點右側播放鍵聽發音</div>
+            ${itemsHtml}
+          </div>
+        `;
+
+        details.addEventListener("toggle", () => {
+          details.querySelector(".toggle-hint").textContent = details.open ? "收起" : "展開";
+        });
+
+        app.appendChild(details);
+      });
+    });
+
+    app.addEventListener("click", (e) => {
+      const playBtn = e.target.closest(".play");
+      if (playBtn) {
+        speak(playBtn.dataset.say);
+        return;
+      }
+      const enText = e.target.closest(".en-text");
+      if (enText && document.body.classList.contains("hide-ans")) {
+        enText.closest(".item").classList.toggle("revealed");
+      }
+    });
+
+    document.getElementById("expandAll").onclick = () => {
+      document.querySelectorAll(".lesson").forEach((d) => (d.open = true));
+    };
+    document.getElementById("collapseAll").onclick = () => {
+      document.querySelectorAll(".lesson").forEach((d) => (d.open = false));
+    };
+    document.getElementById("hideToggle").onclick = (e) => {
+      const on = document.body.classList.toggle("hide-ans");
+      e.currentTarget.classList.toggle("active", on);
+      if (!on) {
+        document.querySelectorAll(".item.revealed").forEach((el) => el.classList.remove("revealed"));
+      }
+    };
+  </script>
+</body>
+</html>
